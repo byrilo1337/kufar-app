@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Куфар Ловец • Зимний Сезон</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: linear-gradient(160deg, #062216 0%, #0d3b26 50%, #051b11 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .snow {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+      background-image: radial-gradient(2px 2px at 20px 30px, #ffffff88, transparent),
+                        radial-gradient(2px 2px at 80px 120px, #ffffff66, transparent),
+                        radial-gradient(3px 3px at 150px 70px, #a7f3d088, transparent),
+                        radial-gradient(2px 2px at 250px 180px, #ffffff77, transparent);
+      background-size: 300px 300px;
+      animation: snowfall 12s linear infinite;
+    }
+    @keyframes snowfall { from { background-position: 0 0; } to { background-position: 0 300px; } }
+
+    .container { position: relative; z-index: 1; max-width: 420px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 22px; }
+    .badge {
+      display: inline-block; background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981;
+      color: #6ee7b7; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 8px;
+    }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+    .subtitle { font-size: 13px; color: #a7f3d0; margin-top: 4px; opacity: 0.85; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .card-title { font-size: 14px; font-weight: 700; color: #6ee7b7; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .chip {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #6ee7b7;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
+      transform: scale(1.02);
+    }
+
+    .price-input {
+      width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(110, 231, 183, 0.3);
+      border-radius: 12px; padding: 12px 14px; color: #fff; font-size: 15px; font-weight: 600; outline: none;
+    }
+    .price-input::placeholder { color: #6ee7b766; font-weight: 400; }
+
+    .save-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+      margin-top: 6px;
+      transition: transform 0.15s;
+    }
+    .save-btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <div class="snow"></div>
+  <div class="container">
+    <div class="header">
+      <div class="badge">❄️ ЗИМНИЙ СЕЗОН 2026</div>
+      <h1>🌲 Куфар Ловец</h1>
+      <div class="subtitle">Настрой мгновенный поиск iPhone под себя</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📱 Выбери модель iPhone</div>
+      <div class="grid" id="models-grid">
+        <div class="chip active" data-val="Все iPhone">Все iPhone</div>
+        <div class="chip" data-val="iPhone 11">iPhone 11</div>
+        <div class="chip" data-val="iPhone 12">iPhone 12</div>
+        <div class="chip" data-val="iPhone 13">iPhone 13</div>
+        <div class="chip" data-val="iPhone 14">iPhone 14</div>
+        <div class="chip" data-val="iPhone 15">iPhone 15</div>
+        <div class="chip" data-val="iPhone 16">iPhone 16</div>
+        <div class="chip" data-val="iPhone 17">iPhone 17</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📍 Выбери город</div>
+      <div class="grid" id="cities-grid">
+        <div class="chip active" data-val="Вся Беларусь">Вся Беларусь</div>
+        <div class="chip" data-val="Орша">Орша</div>
+        <div class="chip" data-val="Минск">Минск</div>
+        <div class="chip" data-val="Витебск">Витебск</div>
+        <div class="chip" data-val="Гомель">Гомель</div>
+        <div class="chip" data-val="Брест">Брест</div>
+        <div class="chip" data-val="Гродно">Гродно</div>
+        <div class="chip" data-val="Могилев">Могилев</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💚 Максимальная цена (BYN)</div>
+      <input type="number" id="max-price" class="price-input" placeholder="Например: 1200 (оставь пустым для любой)">
+    </div>
+
+    <button class="save-btn" onclick="saveFilters()">🎄 Сохранить и запустить поиск</button>
+  </div>
+
+  <script>
+    const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.expand();
+    }
+
+    let selectedModel = "Все iPhone";
+    let selectedCity = "Вся Беларусь";
+
+    function setupGroup(containerId, callback) {
+      const chips = document.querySelectorAll(`#${containerId} .chip`);
+      chips.forEach(chip => {
+        chip.addEventListener("click", () => {
+          chips.forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          callback(chip.dataset.val);
+          if (tg && tg.HapticFeedback) {
+            tg.HapticFeedback.selectionChanged();
+          }
+        });
+      });
+    }
+
+    setupGroup("models-grid", val => selectedModel = val);
+    setupGroup("cities-grid", val => selectedCity = val);
+
+    function saveFilters() {
+      const priceVal = document.getElementById("max-price").value.trim();
+      const payload = {
+        model: selectedModel,
+        city: selectedCity,
+        max_price: priceVal ? parseInt(priceVal) : 0
+      };
+      if (tg && tg.initData) {
+        tg.sendData(JSON.stringify(payload));
+      } else {
+        alert(`Тест в браузере:\nМодель: ${payload.model}\nГород: ${payload.city}\nМакс. цена: ${payload.max_price || 'Любая'}`);
+      }
+    }
+  </script>
+</body>
+</html>
